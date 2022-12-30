@@ -43,7 +43,7 @@ const BookAppointmentModal = ({ setOpen, open, handleClose, treatment }) => {
     // e.preventDefault()
     const bookedService = {
       department,
-      doctorCode,
+      doctorCode:parseInt(doctorCode),
       serviceName: name,
       patientName: data.patientName,
       bookedDate: data.date,
@@ -53,6 +53,18 @@ const BookAppointmentModal = ({ setOpen, open, handleClose, treatment }) => {
       fee: data.fee,
       bookingDate: new Date().toISOString().split('T')[0],
     };
+    fetch("http://localhost:5000/appointment", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(bookedService),
+    })
+    .then(res=>res.json())
+    .then(data=>{
+      console.log(data)
+      alert('posted')
+    })
 
     console.log(bookedService);
     setOpen(false);
@@ -134,7 +146,7 @@ const BookAppointmentModal = ({ setOpen, open, handleClose, treatment }) => {
                 {...register("fee")}
                 style={{ marginTop: 20, width: "100%", padding: 4 }}
                 name="price"
-                type="text"
+                type="number"
                 defaultValue={treatment?.balance}
                 readOnly
                 required
